@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-3713553288095847">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3713553288095847" crossorigin="anonymous"></script>
+<title>Calorie Tracker</title>
+
+<style>
+body {margin:0;font-family:Arial;background:#0f172a;color:#fff;}
+.app {max-width:420px;margin:20px auto;padding:20px;}
+.header {font-size:22px;font-weight:bold;margin-bottom:10px;}
+.card {background:#1e293b;padding:15px;border-radius:15px;margin-bottom:15px;}
+select,input {width:100%;padding:10px;margin-top:10px;border-radius:8px;border:none;}
+button {width:100%;padding:12px;margin-top:10px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold;}
+.meal {margin-top:5px;font-size:14px;}
+.total {margin-top:10px;font-weight:bold;}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <div class="header">🍛 Calorie Tracker</div>
+
+  <div class="card">
+    <select id="food">
+      <option value="roti">Roti</option>
+      <option value="rice">Rice</option>
+      <option value="dal">Dal</option>
+      <option value="chicken">Chicken</option>
+      <option value="paneer">Paneer</option>
+      <option value="egg">Egg</option>
+      <option value="paratha">Paratha</option>
+      <option value="poha">Poha</option>
+      <option value="idli">Idli</option>
+      <option value="dosa">Dosa</option>
+      <option value="biryani">Biryani</option>
+      <option value="milk">Milk</option>
+      <option value="banana">Banana</option>
+    </select>
+
+    <input type="number" id="qty" placeholder="Enter quantity">
+    <button onclick="add()">Add Food</button>
+  </div>
+
+  <div class="card">
+    <div id="list"></div>
+    <div class="total" id="total"></div>
+  </div>
+</div>
+
+<script>
+const data = {
+  roti:{cal:80,p:3,c:15,f:1},
+  rice:{cal:200,p:4,c:45,f:1},
+  dal:{cal:150,p:8,c:20,f:3},
+  chicken:{cal:250,p:27,c:0,f:14},
+  paneer:{cal:265,p:18,c:6,f:20},
+  egg:{cal:70,p:6,c:1,f:5},
+  paratha:{cal:300,p:6,c:40,f:12},
+  poha:{cal:250,p:5,c:45,f:5},
+  idli:{cal:60,p:2,c:12,f:1},
+  dosa:{cal:150,p:3,c:25,f:5},
+  biryani:{cal:400,p:12,c:50,f:15},
+  milk:{cal:120,p:6,c:10,f:6},
+  banana:{cal:100,p:1,c:27,f:0}
+};
+
+let meals = JSON.parse(localStorage.getItem('meals')) || [];
+
+function add(){
+  let food = document.getElementById('food').value;
+  let qty = parseFloat(document.getElementById('qty').value);
+
+  if(!qty || qty<=0){alert('Enter valid qty');return;}
+
+  meals.push({food,qty});
+  localStorage.setItem('meals',JSON.stringify(meals));
+
+  document.getElementById('qty').value='';
+  show();
+}
+
+function show(){
+  let list='';
+  let cal=0,p=0,c=0,f=0;
+
+  meals.forEach(m=>{
+    let d=data[m.food];
+    let t=d.cal*m.qty;
+    cal+=t;
+    p+=d.p*m.qty;
+    c+=d.c*m.qty;
+    f+=d.f*m.qty;
+
+    list+=`<div class='meal'>${m.food} x ${m.qty} = ${t} kcal</div>`;
+  });
+
+  document.getElementById('list').innerHTML=list;
+  document.getElementById('total').innerHTML=
+    `🔥 ${cal} kcal <br> 💪 ${p}g | 🍞 ${c}g | 🧈 ${f}g`;
+}
+
+show();
+</script>
+
+</body>
+</html>
